@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      シオカン計算機 | TW 冒険サポート
+    </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="one-hit.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="eyebrow">
+          TALESWEAVER · FAN TOOL
+        </span>
+        <h1>
+          TW 冒険サポート
+        </h1>
+        <p>
+          狩り・製作・装備の検討を、ひとつの場所で。
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html">
+          ホーム
+        </a>
+        <a href="one-hit.html" aria-current="page">
+          シオカン計算機
+        </a>
+
+        <a href="eta-growth.html">
+          エタ育成
+        </a>
+        <a href="gear.html">
+          装備比較
+        </a>
+      </nav>
+      <div class="storage-bar" aria-label="データ保存">
+        <p id="storage-message" role="status" aria-live="polite">保存状態を確認しています。</p>
+        <div class="storage-actions">
+          <button type="button" id="export-data">保存データを書き出す</button>
+          <label class="storage-import">保存データを読み込む
+            <input id="import-data" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p class="small">このブラウザーに保存します。データの削除や別のブラウザー・端末への移行に備えて書き出せます。読み込み時は現在の保存データを上書きします。</p>
+      </div>
+      <div class="notice">
+        非公式ツールです。仕様や相場は変わるため、結果は目安としてご利用ください。
+      </div>
+      <section>
+        <div class="section-title">
+          <span>
+            01
+          </span>
+          <div>
+            <h2>
+              シオカン計算機
+            </h2>
+            <p>
+              エタレベルの上限値または実測ダメージから試算します。
+            </p>
+          </div>
+        </div>
+        <div class="one-hit-form">
+          <div class="form-row">
+            <label>
+              敵の HP
+              <input id="hp" type="number" min="1" value="24500000">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              現在のエタレベル
+              <input id="eta-level" type="number" min="1" max="100" step="1" value="1">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              1段あたりのダメージ
+              <select id="damage-mode">
+                <option value="cap">エタレベルの上限値</option>
+                <option value="manual">実測値を入力</option>
+              </select>
+            </label>
+            <label id="manual-damage-field" hidden>
+              実測ダメージ（1段）
+              <input id="manual-damage" type="number" min="0" step="1" value="0">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              スキル段数
+              <input id="hits" type="number" min="1" step="1" value="6">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              追加ダメージ（装備強化）
+              <input id="extra" type="number" min="0" value="0">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              強化石のオプションスキル
+              <select id="stone-type">
+                <option value="none">なし</option>
+                <option value="normal">通常（30〜45%）</option>
+                <option value="true">真（35〜48%）</option>
+              </select>
+            </label>
+            <label id="stone-field" hidden>
+              強化石の補正（<span id="stone-range">30〜45%</span>）
+              <input id="stone" type="number" min="30" max="45" step="1" value="30">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              称号の補正
+              <select id="title-type">
+                <option value="none">なし</option>
+                <option value="lord">夜明けの君主（15%）</option>
+                <option value="custom">その他（数値を入力）</option>
+              </select>
+            </label>
+            <label id="title-field" hidden>
+              その他の称号の補正（%）
+              <input id="titlebonus" type="number" min="0" step="any" value="0">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              SV の補正（%）
+              <input id="sv" type="number" min="0" value="25">
+            </label>
+          </div>
+        </div>
+        <div id="hit-result" class="result" aria-live="polite">
+        </div>
+        <p class="small">
+          <a href="https://talesweaver.nexon.co.jp/notice/update.aspx?no=154725&p=2">
+            Lv.1〜20の公式値
+          </a>
+          /
+          <a href="https://talesweaver.nexon.co.jp/notice/update.aspx?no=155031&p=1">
+            Lv.21〜100の公式値
+          </a>
+        </p>
+      </section>
+      <footer>
+        非公式ファンツール · 入力した値は送信されません
+      </footer>
+    </main>
+    <script src="js/common.js">
+    </script>
+    <script src="js/eta-data.js"></script>
+    <script src="js/one-hit.js">
+    </script>
+    <script src="js/storage.js"></script>
+  </body>
+</html>

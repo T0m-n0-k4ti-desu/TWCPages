@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>エタ育成 | TW 冒険サポート</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="eyebrow">TALESWEAVER · FAN TOOL</span>
+        <h1>TW 冒険サポート</h1>
+        <p>狩り・製作・装備の検討を、ひとつの場所で。</p>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html">ホーム</a>
+        <a href="one-hit.html">シオカン計算機</a>
+        <a href="eta-growth.html" aria-current="page">エタ育成</a>
+        <a href="gear.html">装備比較</a>
+      </nav>
+      <div class="storage-bar" aria-label="データ保存">
+        <p id="storage-message" role="status" aria-live="polite">保存状態を確認しています。</p>
+        <div class="storage-actions">
+          <button type="button" id="export-data">保存データを書き出す</button>
+          <label class="storage-import">保存データを読み込む
+            <input id="import-data" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p class="small">このブラウザーに保存します。データの削除や別のブラウザー・端末への移行に備えて書き出せます。読み込み時は現在の保存データを上書きします。</p>
+      </div>
+      <div class="notice">非公式ツールです。仕様や相場は変わるため、結果は目安としてご利用ください。</div>
+      <section>
+        <div class="section-title">
+          <span>02</span>
+          <div>
+            <h2>エタ育成の必要素材</h2>
+            <p>現在のレベルから目標レベルまでに必要な費用を計算します。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <label>
+            現在のエタレベル
+            <input id="current-level" type="number" min="1" max="99" step="1" value="1">
+          </label>
+          <label>
+            目標のエタレベル
+            <input id="target-level" type="number" min="2" max="100" step="1" value="21">
+          </label>
+        </div>
+        <div id="growth-result" class="result" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>必要なもの</th><th>合計</th></tr>
+            </thead>
+            <tbody id="growth-rows"></tbody>
+          </table>
+        </div>
+        <p class="small">
+          現在のレベルから次のレベルへの費用を順に合算します。所持済み素材や経験値は差し引いていません。
+          データ：<a href="https://talewiki.com/?%A5%A8%A5%BF%A4%CE%B0%D5%BB%D6">Tale Wiki「エタの意志」</a>（保存ページを参照）。
+          内容はゲーム内や公式情報もあわせてご確認ください。
+        </p>
+      </section>
+      <footer>非公式ファンツール · 入力した値は送信されません</footer>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/eta-growth.js"></script>
+    <script src="js/storage.js"></script>
+  </body>
+</html>

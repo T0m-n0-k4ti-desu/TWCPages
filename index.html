@@ -1,38 +1,72 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>はじめての GitHub Pages</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; color: #202c42; background: #f3f6fb; line-height: 1.7; }
-    main { max-width: 680px; margin: 10vh auto; padding: 0 20px; }
-    .card { background: white; border-radius: 18px; padding: clamp(24px, 6vw, 48px); box-shadow: 0 12px 40px #243b5a14; }
-    .label { color: #5269c9; font-weight: bold; font-size: .85rem; letter-spacing: .08em; }
-    h1 { line-height: 1.3; font-size: clamp(1.8rem, 6vw, 2.8rem); }
-    p { color: #536177; }
-    button { border: 0; border-radius: 8px; padding: 12px 20px; color: white; background: #5269c9; font: inherit; cursor: pointer; }
-    button:hover { background: #4053a5; }
-    button:focus-visible { outline: 3px solid #a7b4ff; outline-offset: 3px; }
-    #message { min-height: 1.7em; color: #344a9f; font-weight: bold; }
-  </style>
-</head>
-<body>
-  <main>
-    <section class="card">
-      <span class="label">SAMPLE PAGE</span>
-      <h1>こんにちは！</h1>
-      <p>これは GitHub Pages で公開するためのサンプルページです。HTML、CSS、JavaScript を使って作成しています。</p>
-      <button id="hello" type="button">クリックしてみる</button>
-      <p id="message" aria-live="polite"></p>
-    </section>
-  </main>
-  <script>
-    document.getElementById('hello').addEventListener('click', () => {
-      document.getElementById('message').textContent = 'ボタンが押されました！';
-    });
-  </script>
-</body>
-</html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      TW 冒険サポート
+    </title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="eyebrow">
+          TALESWEAVER · FAN TOOL
+        </span>
+        <h1>
+          TW 冒険サポート
+        </h1>
+        <p>
+          狩り・製作・装備の検討を、ひとつの場所で。
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html" aria-current="page">
+          ホーム
+        </a>
+        <a href="one-hit.html">
+          シオカン計算機
+        </a>
 
+        <a href="eta-growth.html">
+          エタ育成
+        </a>
+        <a href="gear.html">
+          装備比較
+        </a>
+      </nav>
+      <div class="notice">
+        非公式ツールです。仕様や相場は変わるため、結果は目安としてご利用ください。
+      </div>
+      <section>
+        <h2>
+          計算ツール
+        </h2>
+        <p>
+          使いたい機能を選んでください。
+        </p>
+        <ul>
+          <li>
+            <a href="one-hit.html">
+              シオカン計算機
+            </a>
+          </li>
+          <li>
+            <a href="eta-growth.html">
+          エタ育成
+        </a>
+        <a href="gear.html">
+              装備比較
+            </a>
+          </li>
+        </ul>
+      </section>
+      <footer>
+        非公式ファンツール · 入力した値は送信されません
+      </footer>
+    </main>
+  </body>
+</html>

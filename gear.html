@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      装備比較 | TW 冒険サポート
+    </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gear.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="eyebrow">
+          TALESWEAVER · FAN TOOL
+        </span>
+        <h1>
+          TW 冒険サポート
+        </h1>
+        <p>
+          狩り・製作・装備の検討を、ひとつの場所で。
+        </p>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html">
+          ホーム
+        </a>
+        <a href="one-hit.html">
+          シオカン計算機
+        </a>
+
+        <a href="eta-growth.html">
+          エタ育成
+        </a>
+        <a href="gear.html" aria-current="page">
+          装備比較
+        </a>
+      </nav>
+      <div class="storage-bar" aria-label="データ保存">
+        <p id="storage-message" role="status" aria-live="polite">保存状態を確認しています。</p>
+        <div class="storage-actions">
+          <button type="button" id="export-data">保存データを書き出す</button>
+          <label class="storage-import">保存データを読み込む
+            <input id="import-data" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p class="small">このブラウザーに保存します。データの削除や別のブラウザー・端末への移行に備えて書き出せます。読み込み時は現在の保存データを上書きします。</p>
+      </div>
+      <div class="notice">
+        非公式ツールです。仕様や相場は変わるため、結果は目安としてご利用ください。
+      </div>
+      <section>
+        <div class="section-title">
+          <span>03</span>
+          <div>
+            <h2>装備を比較する</h2>
+            <p>キャラクターと装備を選び、現在と理想の能力値を比べます。</p>
+          </div>
+        </div>
+        <div class="gear-character">
+          <label for="character">キャラクター</label>
+          <select id="character"></select>
+        </div>
+        <p class="small">候補は装備レベルの高い順です。同レベルでは突き・斬り・魔法攻撃・魔法防御のうち最大の数値が高い順に並べ、レベル不明は最後に表示します。Wikiの各能力のMR範囲の最大値を初期表示します。選択後に数値を編集できます。Wikiの装備で空欄になった値は不明として合計を確定しません。レリック・カフス・エフェクト・称号の手入力欄は、空欄を0として扱います。未選択の部位は合計に含めません。種類を変更すると、その部位の装備と入力値はリセットされます。キャラクターを変更すると、すべての選択と入力値がリセットされます。</p>
+        <p class="small">装備可能な種類を基に候補を表示しています。個別のキャラクター制限、セット効果、強化や特殊効果は自動判定しないため、ゲーム内でご確認ください。データには古い情報や未確認値が含まれます。</p>
+        <div id="gear-slots"></div>
+        <h3>能力値の合計</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>能力</th><th>現在</th><th>理想</th><th>差分</th></tr>
+            </thead>
+            <tbody id="gear-totals"></tbody>
+          </table>
+        </div>
+        <p class="small">出典：<a href="https://talewiki.com/">TaleWiki</a>の各装備ページ（2026年12月取得）。値の表記が判別できない装備は空欄としています。</p>
+      </section>
+      <footer>
+        非公式ファンツール · 入力した値は送信されません
+      </footer>
+    </main>
+    <script src="js/common.js">
+    </script>
+    <script src="js/character-data.js"></script>
+    <script src="js/gear-wiki-data.js">
+    </script>
+    <script src="js/gear.js">
+    </script>
+    <script src="js/storage.js"></script>
+  </body>
+</html>
